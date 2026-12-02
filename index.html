@@ -745,7 +745,7 @@ var CONFIG = {
   var musicBtn=document.getElementById('music');
   function syncMusicBtn(){ var on=Music.isPlaying(); musicBtn.classList.toggle('on',on); musicBtn.setAttribute('aria-pressed',on?'true':'false'); musicBtn.setAttribute('aria-label',on?'Pause wedding music':'Play wedding music'); }
   if(musicBtn) musicBtn.addEventListener('click', function(){ var on=Music.toggle(); syncMusicBtn(); try{ localStorage.setItem('vg-music',on?'on':'off'); }catch(e){} });
-  function showMusic(){ if(!musicBtn) return; musicBtn.classList.add('show'); var pref=null; try{ pref=localStorage.getItem('vg-music'); }catch(e){} if(pref==='on'){ Music.play(); } syncMusicBtn(); }
+  function showMusic(){ if(!musicBtn) return; musicBtn.classList.add('show'); syncMusicBtn(); }
 
   /* ============================================================
      PETAL / PARTICLE CANVAS
@@ -893,6 +893,10 @@ var CONFIG = {
   /* ---- gate open handler (motion + reduced-motion paths) ---- */
   function openGate(){
     if(opened) return; opened=true;
+    /* start music NOW — this runs inside the tap gesture, which browsers (incl. iOS
+       Safari) require for audio. Default on; respect a guest who previously muted. */
+    var mpref=null; try{ mpref=localStorage.getItem('vg-music'); }catch(e){}
+    if(mpref!=='off'){ try{ Music.play(); syncMusicBtn(); }catch(e){} }
     if(MOTION && window.__open){ window.__open(afterOpen); }
     else { gate.classList.add('is-open'); setTimeout(function(){ gate.classList.add('gone'); afterOpen(); }, 420); }
   }
