@@ -182,11 +182,8 @@ main,footer{position:relative;z-index:2}
 .hero-scene{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .hs-light{position:absolute;left:50%;top:38%;width:min(760px,130vw);height:min(760px,130vw);transform:translate(-50%,-50%);
   background:radial-gradient(circle, rgba(255,244,214,.9) 0%, rgba(255,232,180,.4) 34%, transparent 64%)}
-.hs-palace{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1200px,150vw);color:var(--gold-deep);opacity:.34}
+.hs-palace{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1180px,148vw);color:var(--gold-deep);opacity:.2}
 .hs-garland-top{position:absolute;top:0;left:0;right:0;margin-inline:auto;width:min(640px,96vw);height:auto;color:var(--marigold);opacity:.95;filter:drop-shadow(0 6px 8px rgba(120,60,10,.25))}
-.hs-strand{position:absolute;top:0;width:clamp(26px,6vw,40px);color:var(--marigold);opacity:.95}
-.hs-strand.l{left:4%}.hs-strand.r{right:4%}
-@media(max-width:620px){.hs-strand{display:none}}
 .om{font-size:clamp(42px,10vw,66px);color:var(--gold-deep);line-height:1;text-shadow:0 2px 18px rgba(196,154,69,.4)}
 .invocation{font-style:italic;letter-spacing:.14em;color:var(--marigold);margin:4px 0 0}
 .hero .intro{color:var(--ink-soft);margin:clamp(18px,3.4vw,26px) 0 0}
@@ -505,8 +502,6 @@ main,footer{position:relative;z-index:2}
     <div class="hs-light"></div>
     <svg class="hs-palace" viewBox="0 0 1200 520" aria-hidden="true"><use href="#scene-palace"/></svg>
     <svg class="hs-garland-top" viewBox="0 0 240 72" aria-hidden="true"><use href="#orn-garland"/></svg>
-    <svg class="hs-strand l" viewBox="0 0 30 300" aria-hidden="true"><use href="#orn-strand"/></svg>
-    <svg class="hs-strand r" viewBox="0 0 30 300" aria-hidden="true"><use href="#orn-strand"/></svg>
   </div>
   <div class="hero-inner">
     <div class="om">ॐ</div>
@@ -593,27 +588,22 @@ main,footer{position:relative;z-index:2}
   <span class="eyebrow" data-anim>Join Us For The Celebrations</span>
   <h2 class="title" id="events-h">Wedding Events</h2>
   <svg class="flourish" viewBox="0 0 260 42" aria-hidden="true"><use href="#orn-flourish"/></svg>
-  <div class="events" data-anim-group>
-    <article class="event event--wedding" data-anim-item>
-      <svg class="arch-wm" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
-      <div class="event__inner">
-        <div class="kicker"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#orn-kalash"/></svg><h3>Wedding</h3></div>
-        <p class="meta"><b data-field="muhurtham.dateLabel">Friday, 18th December 2026</b></p>
-        <p class="meta">Muhurtham · <span data-field="muhurtham.timeLabel">4:39 AM</span></p>
-        <p class="meta" data-field="muhurtham.note">Night of Thursday, 17th December 2026</p>
-        <div class="venue" data-field="events.wedding.venue">Suresh Kalyana Mandapam</div>
-        <a class="btn btn--solid" data-href="events.wedding.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-      </div>
-    </article>
-    <article class="event event--reception" data-anim-item>
-      <svg class="arch-wm" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
-      <div class="event__inner">
-        <div class="kicker"><svg viewBox="0 0 120 72" aria-hidden="true"><use href="#orn-lotus"/></svg><h3>Reception</h3></div>
-        <p class="meta">We warmly invite you to celebrate with us.</p>
-        <div class="venue" data-field="events.reception.venue">Mahalakshmi Gopalaswamy Kalyanamadapam</div>
-        <a class="btn" data-href="events.reception.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-      </div>
-    </article>
+  <div class="venues" data-anim-group>
+    <div class="venue-card" data-anim-item>
+      <svg class="arch" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
+      <h3>Wedding</h3>
+      <div class="vn" data-field="events.wedding.venue">Suresh Kalyana Mandapam</div>
+      <p class="vmeta"><b data-field="muhurtham.dateLabel">Friday, 18th December 2026</b></p>
+      <p class="vmeta">Muhurtham · <span data-field="muhurtham.timeLabel">4:39 AM</span><br><span data-field="muhurtham.note">Night of Thursday, 17th December 2026</span></p>
+      <a class="btn btn--gold" data-href="events.wedding.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
+    </div>
+    <div class="venue-card" data-anim-item>
+      <svg class="arch" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
+      <h3>Reception</h3>
+      <div class="vn" data-field="events.reception.venue">Mahalakshmi Gopalaswamy Kalyanamadapam</div>
+      <p class="vmeta">Celebrations to follow the wedding ceremony.</p>
+      <a class="btn btn--gold" data-href="events.reception.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
+    </div>
   </div>
 </section>
 
@@ -629,29 +619,6 @@ main,footer{position:relative;z-index:2}
       <div class="unit" data-anim-item><div class="num" id="cd-h">00</div><span class="lab">Hours</span></div>
       <div class="unit" data-anim-item><div class="num" id="cd-m">00</div><span class="lab">Minutes</span></div>
       <div class="unit" data-anim-item><div class="num" id="cd-s">00</div><span class="lab">Seconds</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= VENUE ================= -->
-<section class="section" aria-labelledby="venue-h">
-  <span class="eyebrow" data-anim>When &amp; Where</span>
-  <h2 class="title" id="venue-h">Reach Us</h2>
-  <svg class="flourish" viewBox="0 0 260 42" aria-hidden="true"><use href="#orn-flourish"/></svg>
-  <div class="venues" data-anim-group>
-    <div class="venue-card" data-anim-item>
-      <svg class="arch" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
-      <h3>Wedding</h3>
-      <div class="vn" data-field="events.wedding.venue">Suresh Kalyana Mandapam</div>
-      <p class="vmeta"><span data-field="muhurtham.dateLabel">Friday, 18th December 2026</span> · <span data-field="muhurtham.timeLabel">4:39 AM</span></p>
-      <a class="btn btn--gold" data-href="events.wedding.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-    </div>
-    <div class="venue-card" data-anim-item>
-      <svg class="arch" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
-      <h3>Reception</h3>
-      <div class="vn" data-field="events.reception.venue">Mahalakshmi Gopalaswamy Kalyanamadapam</div>
-      <p class="vmeta">Celebrations to follow the wedding ceremony.</p>
-      <a class="btn btn--gold" data-href="events.reception.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
     </div>
   </div>
 </section>
@@ -820,7 +787,7 @@ var CONFIG = {
     gsap.registerPlugin(ScrollTrigger);
 
     /* initial states (hero sits behind the opaque gate — no flash) */
-    gsap.set('.hero-scene, .hs-garland-top, .hs-strand, .hero .om, .hero .invocation, .hero .intro, .hero .vows, .keyline, .scrollcue, .couple-names .amp', {opacity:0});
+    gsap.set('.hero-scene, .hs-garland-top, .hero .om, .hero .invocation, .hero .intro, .hero .vows, .keyline, .scrollcue, .couple-names .amp', {opacity:0});
     gsap.set('.couple-names .mask__in', {yPercent:110});
     gsap.set('.hs-palace', {clipPath:'inset(100% 0 0 0)'});
     gsap.utils.toArray('.corner .draw').forEach(function(p){ var L=300; try{ L=p.getTotalLength(); }catch(e){} gsap.set(p,{strokeDasharray:L, strokeDashoffset:L, opacity:1}); });
@@ -859,8 +826,6 @@ var CONFIG = {
       tl.to('.hero-scene',{opacity:1,duration:0.8})
         .to('.hs-palace',{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'power2.out'},'-=0.5')
         .fromTo('.hs-garland-top',{yPercent:-120},{yPercent:0,duration:1.1,ease:'back.out(1.2)'},'-=1.1')
-        .to('.hs-strand',{opacity:.95,duration:.6,stagger:.12},'-=0.9')
-        .fromTo('.hs-strand',{yPercent:-110},{yPercent:0,duration:1.0,stagger:.12,ease:'back.out(1.2)'},'<')
         .to('.hero .om',{opacity:1,scale:1,duration:.8,ease:'back.out(1.8)',startAt:{scale:.4}},'-=0.6')
         .to('.hero .invocation',{opacity:1,y:0,duration:.6,startAt:{y:14}},'-=0.3')
         .to('.hero .intro',{opacity:1,y:0,duration:.6,startAt:{y:14}},'-=0.35')
@@ -869,8 +834,7 @@ var CONFIG = {
         .to('.couple-names .mask:nth-child(3) .mask__in',{yPercent:0,duration:1.0,ease:'power4.out'},'-=0.4')
         .to('.hero .vows',{opacity:1,y:0,duration:.7,startAt:{y:18}},'-=0.25')
         .to('.keyline',{opacity:1,y:0,duration:.8,startAt:{y:26}},'-=0.3')
-        .to('.scrollcue',{opacity:1,y:0,duration:.6,startAt:{y:10}},'-=0.25')
-        .add(function(){ Petals.start(); });
+        .to('.scrollcue',{opacity:1,y:0,duration:.6,startAt:{y:10}},'-=0.25');
     };
 
     /* scroll-triggered scene choreography */
