@@ -188,8 +188,8 @@ main,footer{position:relative;z-index:2}
 .invocation{font-style:italic;letter-spacing:.14em;color:var(--marigold);margin:4px 0 0}
 .hero .intro{color:var(--ink-soft);margin:clamp(18px,3.4vw,26px) 0 0}
 .couple-names{font-family:var(--script);color:var(--burgundy);font-size:clamp(58px,16vw,124px);line-height:.92;margin:.1em 0 .05em}
-.couple-names .mask{display:block;overflow:hidden;padding:.04em 0}
-.couple-names .mask__in{display:block;will-change:transform}
+.couple-names .mask{display:block;overflow:visible;padding:.02em .1em}
+.couple-names .mask__in{display:block;will-change:transform,opacity}
 .couple-names .amp{display:block;font-family:var(--display);font-style:italic;font-weight:500;color:var(--gold-deep);font-size:.3em;margin:.02em 0;letter-spacing:.02em}
 .hero .vows{max-width:44ch;margin:0 auto;color:var(--ink);font-size:1.02em}
 .keyline{margin:clamp(24px,4.6vw,36px) auto 0;display:inline-flex;flex-direction:column;gap:6px;
@@ -787,7 +787,7 @@ var CONFIG = {
 
     /* initial states (hero sits behind the opaque gate — no flash) */
     gsap.set('.hero-scene, .hs-garland-top, .hero .om, .hero .invocation, .hero .intro, .hero .vows, .keyline, .scrollcue, .couple-names .amp', {opacity:0});
-    gsap.set('.couple-names .mask__in', {yPercent:110});
+    gsap.set('.couple-names .mask__in', {opacity:0, y:30});
     gsap.set('.hs-palace', {clipPath:'inset(100% 0 0 0)'});
     gsap.utils.toArray('.corner .draw').forEach(function(p){ var L=300; try{ L=p.getTotalLength(); }catch(e){} gsap.set(p,{strokeDasharray:L, strokeDashoffset:L, opacity:1}); });
 
@@ -828,9 +828,9 @@ var CONFIG = {
         .to('.hero .om',{opacity:1,scale:1,duration:.8,ease:'back.out(1.8)',startAt:{scale:.4}},'-=0.6')
         .to('.hero .invocation',{opacity:1,y:0,duration:.6,startAt:{y:14}},'-=0.3')
         .to('.hero .intro',{opacity:1,y:0,duration:.6,startAt:{y:14}},'-=0.35')
-        .to('.couple-names .mask:nth-child(1) .mask__in',{yPercent:0,duration:1.0,ease:'power4.out'},'-=0.1')
+        .to('.couple-names .mask:nth-child(1) .mask__in',{opacity:1,y:0,duration:1.0,ease:'power3.out'},'-=0.1')
         .to('.couple-names .amp',{opacity:1,scale:1,rotate:0,duration:.7,ease:'back.out(2)',startAt:{opacity:0,scale:0,rotate:-35}},'-=0.5')
-        .to('.couple-names .mask:nth-child(3) .mask__in',{yPercent:0,duration:1.0,ease:'power4.out'},'-=0.4')
+        .to('.couple-names .mask:nth-child(3) .mask__in',{opacity:1,y:0,duration:1.0,ease:'power3.out'},'-=0.4')
         .to('.hero .vows',{opacity:1,y:0,duration:.7,startAt:{y:18}},'-=0.25')
         .to('.keyline',{opacity:1,y:0,duration:.8,startAt:{y:26}},'-=0.3')
         .to('.scrollcue',{opacity:1,y:0,duration:.6,startAt:{y:10}},'-=0.25');
