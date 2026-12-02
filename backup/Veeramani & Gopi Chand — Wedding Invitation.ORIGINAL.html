@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veeramani & Gopi Chand — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdfa;--card:#ffffff;--ink:#3d2a6b;--muted:#7d6ba3;--gold:#c9962b;--rose:#7b5cc4;--pink:#b9a3ec;--line:#e8dcf7;--teal:#a67c1a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:500;text-align:center;line-height:1.55;overflow-x:hidden;
+background:radial-gradient(circle at 10% 5%,rgba(185,163,236,.40) 0 130px,transparent 131px),radial-gradient(circle at 96% 26%,rgba(240,205,120,.40) 0 150px,transparent 151px),radial-gradient(circle at 4% 66%,rgba(185,163,236,.25) 0 120px,transparent 121px),radial-gradient(circle at 92% 82%,rgba(240,205,120,.30) 0 130px,transparent 131px),linear-gradient(180deg,#ffffff,#f5effd 50%,#fffaf0)}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+.shine{background:linear-gradient(100deg,#7b5cc4 0%,#d9a935 35%,#b9a3ec 55%,#7b5cc4 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+section{max-width:560px;margin:0 auto;padding:46px 22px;position:relative;z-index:2}
+h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--teal);margin:0 0 6px}
+.sub{font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:0 0 18px;color:var(--rose);font-weight:600}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:14px;margin:10px 0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(1.15)}}
+.muted{color:var(--muted)}
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+section.rv:nth-of-type(2){transform:translateX(-80px)}
+section.rv:nth-of-type(3){transform:translateX(80px)}
+section.rv:nth-of-type(4){transform:translateX(-80px)}
+section.rv:nth-of-type(5){transform:scale(.8) rotate(-3deg)}
+section.rv:nth-of-type(6){transform:translateX(80px)}
+section.rv:nth-of-type(7){transform:translateY(60px) scale(.9)}
+section.rv.in,.rv.in{opacity:1;transform:none}
+.rv.in .card,.rv.in .cd div,.rv.in .btn{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
+.rv.in .card:nth-of-type(2),.rv.in .cd div:nth-child(2){animation-delay:.2s}
+.rv.in .cd div:nth-child(3){animation-delay:.35s}
+.rv.in .cd div:nth-child(4){animation-delay:.5s}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.85)}to{opacity:1;transform:none}}
+.div{height:84px;position:relative;z-index:2}
+.div:before{content:"";position:absolute;left:50%;top:72%;width:0;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),var(--rose),var(--gold),transparent);animation:grow 3.2s ease-in-out infinite}
+@keyframes grow{50%{width:75%}}
+
+.diya{position:absolute;left:50%;bottom:10px;width:44px;height:18px;transform:translateX(-50%);border-radius:0 0 44px 44px;background:linear-gradient(180deg,#e6b94d,#a8761a);box-shadow:0 4px 10px rgba(201,150,43,.5)}
+.diya:before{content:"";position:absolute;left:-5px;top:-3px;width:54px;height:6px;border-radius:6px;background:#f1cf74}
+.fl{position:absolute;left:50%;bottom:16px;width:16px;height:34px;margin-left:-8px;transform-origin:50% 100%;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(0deg,#ff8a1f,#ffc83d 60%,#fff6c4);box-shadow:0 0 18px 6px rgba(255,170,40,.55),0 0 40px 14px rgba(255,200,90,.3);animation:flick 1.1s ease-in-out infinite alternate}
+.fl:after{content:"";position:absolute;left:4px;bottom:2px;width:8px;height:16px;border-radius:50%;background:linear-gradient(0deg,#ff5a1a,#ffb02e)}
+@keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}35%{transform:scale(.92,1.08) rotate(3deg)}70%{transform:scale(1.05,.95) rotate(-2deg)}100%{transform:scale(.95,1.1) rotate(2deg)}}
+.om{font-size:46px;color:var(--gold);line-height:1;text-shadow:0 0 16px rgba(240,200,90,.8);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 30px rgba(240,200,90,1),0 0 6px #fff;transform:scale(1.08)}}
+.row{display:flex;justify-content:center;gap:34px;height:70px;position:relative;margin-top:6px}
+.row .diya,.row .fl{position:absolute}
+.agni{margin:14px 0 0;font-style:italic;color:var(--muted)}
+
+.gar{height:50px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='50' viewBox='0 0 90 50'><path d='M0 6Q45 40 90 6' fill='none' stroke='%233f9a4d' stroke-width='3'/><circle cx='0' cy='6' r='6' fill='%23ff9f1c'/><circle cx='0' cy='6' r='2' fill='%23d9480f'/><circle cx='22.5' cy='18.75' r='6.5' fill='%23ffc83d'/><circle cx='22.5' cy='18.75' r='2' fill='%23d9480f'/><circle cx='45' cy='23' r='7' fill='%23ff9f1c'/><circle cx='45' cy='23' r='2' fill='%23d9480f'/><circle cx='67.5' cy='18.75' r='6.5' fill='%23ffc83d'/><circle cx='67.5' cy='18.75' r='2' fill='%23d9480f'/><circle cx='90' cy='6' r='6' fill='%23ff9f1c'/><circle cx='90' cy='6' r='2' fill='%23d9480f'/></svg>") repeat-x top center;width:100%;pointer-events:none}
+.gar.top{position:absolute;top:0;left:0;z-index:2}
+#envelope{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#fff 0,#f1eafc 45%,#f6e7bd 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform 1.1s ease,opacity 1.1s ease;color:var(--ink);perspective:900px;overflow:hidden}
+#envelope.open{transform:translateY(-100%);opacity:0;pointer-events:none}
+#envelope .gar{position:absolute;top:0;left:0}
+.env{position:relative;width:min(300px,82vw);height:200px;margin-top:20px}
+.env .back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#b9a3ec,#8d70d6);box-shadow:0 18px 40px rgba(61,42,107,.35)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#d4c3f7,#a98be3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .7s ease,z-index 0s .35s}
+.env .pocket{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#c7b2f1,#9a7de0);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);z-index:3}
+.env .seal2{position:absolute;left:50%;top:52%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1cf74,#b8861f);color:#fff;font-family:'Great Vibes',cursive;font-size:30px;line-height:46px;z-index:5;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:opacity .3s}
+.env .invcard{position:absolute;left:14px;right:14px;top:12px;bottom:12px;background:#fff;border:2px solid var(--gold);border-radius:8px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.1s cubic-bezier(.2,.9,.3,1.1) .5s;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.invcard small{letter-spacing:.24em;text-transform:uppercase;font-family:'Playfair Display',serif;font-size:11px;color:var(--gold);font-weight:600}
+.invcard .nm{font-family:'Great Vibes',cursive;font-size:34px;line-height:1.1;color:var(--rose)}
+.invcard i{font-style:normal;font-size:14px;color:var(--muted)}
+#envelope.pop .flap{transform:rotateX(180deg);z-index:1}
+#envelope.pop .seal2{opacity:0}
+#envelope.pop .invcard{transform:translateY(-120px) scale(1.12);z-index:6}
+#envelope p{margin:34px 0 0;font-family:'Playfair Display',serif;letter-spacing:.24em;text-transform:uppercase;font-size:13px;font-weight:600;color:var(--rose);animation:tw 2s infinite}
+#envelope.pop p{opacity:0}
+.eb{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:flex-end;height:96px}
+.eb svg{margin-bottom:4px;width:19vw;max-width:84px;height:auto}
+.eb .lamp{position:relative;width:12vw;max-width:56px;height:80px}
+.eb .lamp .diya{bottom:0}.eb .lamp .fl{bottom:6px}
+.trad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trad .card{margin:0;padding:18px 8px}
+.trad b{display:block;font-family:'Playfair Display',serif;font-size:19px;color:var(--rose);margin-top:6px}
+.trad span{font-size:16px;color:var(--muted);line-height:1.3;display:block}
+#mp{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:420px;margin:0 auto;background:#fff;border:1.5px solid var(--teal);border-radius:16px;padding:14px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#mp.show{display:block}
+#mp b{color:var(--rose)}#mp input{max-width:100%;margin:8px 0;font-size:14px}
+#mp button{margin:4px 3px 0;padding:8px 16px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer}
+#mp button.g{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+#ms{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--rose);border-radius:18px;padding:24px 18px;margin:16px 0;box-shadow:0 10px 30px rgba(123,92,196,.16);transition:transform .4s}
+.card:nth-of-type(even){border-top-color:var(--gold)}
+.card:hover{transform:translateY(-4px)}
+.card h3{margin:0 0 6px;font-family:'Playfair Display',serif;font-size:25px;font-weight:600;color:var(--rose)}
+.hero{padding-top:62px}
+.names{font-size:64px;line-height:1.05;margin:6px 0;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.amp{font-size:38px;display:block}
+.tagX{display:inline-block;border:1.5px solid var(--teal);color:var(--teal);padding:3px 18px;border-radius:999px;letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-family:'Playfair Display',serif;font-weight:600;margin:6px 0 14px}
+.when{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:var(--rose)}
+.scroll{margin-top:22px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .card{margin:0}
+.av{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:48px;color:var(--rose);background:linear-gradient(135deg,#efe8fb,#fff4d6)}
+.pair b{font-family:'Playfair Display',serif;font-weight:600;font-size:18px;color:var(--ink);display:block}
+.tagline{font-size:28px;margin:16px 0 4px}
+.btn{display:inline-block;margin:10px 5px 0;padding:11px 26px;border-radius:999px;background:linear-gradient(135deg,#9a7de0,#7b5cc4);color:#fff;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(123,92,196,.35);transition:transform .3s}
+.btn:hover{transform:scale(1.06)}
+.btn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
+.cd{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.cd div{min-width:70px;padding:12px 4px;border-radius:14px;background:linear-gradient(160deg,#8f6fd8,#6a4bb5);color:#fff;box-shadow:0 8px 20px rgba(106,75,181,.3)}
+.cd b{color:#ffe08a;display:block;font-family:'Playfair Display',serif;font-weight:600;font-size:30px}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+footer{padding:30px 20px 70px;font-size:16px;position:relative;z-index:2}
+.hr{display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="envelope" onclick="openInv()">
+  <div class="gar"></div>
+  <div class="env">
+    <div class="back"></div>
+    <div class="invcard"><small>Wedding Invitation</small><div class="nm">Veeramani &amp; Gopi Chand</div><i>18 · 12 · 2026</i></div>
+    <div class="flap"></div><div class="pocket"></div><div class="seal2">&amp;</div>
+  </div>
+  <p>Tap to unveil</p>
+  <div class="eb">
+    <svg viewBox="0 0 100 80" width="92" height="74"><path d="M14 40 Q50 96 86 40Z" fill="#b8741a"/><ellipse cx="50" cy="40" rx="36" ry="8" fill="#8c5612"/><path d="M22 40 Q50 4 78 40Z" fill="#f9c20c"/><ellipse cx="50" cy="40" rx="30" ry="6" fill="#ffd93a"/><path d="M78 36 Q98 22 92 6 Q74 14 78 36Z" fill="#3f9a4d"/></svg>
+    <div class="lamp"><span class="diya"></span><i class="fl"></i></div>
+    <svg viewBox="0 0 100 80" width="92" height="74"><ellipse cx="50" cy="60" rx="44" ry="16" fill="#e6b94d"/><ellipse cx="50" cy="56" rx="38" ry="12" fill="#fff3cf"/><g fill="#f2a33a"><circle cx="33" cy="44" r="13"/><circle cx="67" cy="44" r="13"/><circle cx="50" cy="30" r="13"/></g><g fill="#c9731a"><circle cx="29" cy="40" r="1.6"/><circle cx="37" cy="47" r="1.6"/><circle cx="63" cy="40" r="1.6"/><circle cx="71" cy="47" r="1.6"/><circle cx="46" cy="26" r="1.6"/><circle cx="54" cy="33" r="1.6"/></g></svg>
+    <div class="lamp"><span class="diya"></span><i class="fl" style="animation-delay:.4s"></i></div>
+    <svg viewBox="0 0 100 100" width="86" height="86"><circle cx="50" cy="44" r="32" fill="none" stroke="#3f9a4d" stroke-width="3"/><circle cx="82.0" cy="44.0" r="7" fill="#ff9f1c"/><circle cx="82.0" cy="44.0" r="2" fill="#d9480f"/><circle cx="77.7" cy="60.0" r="7" fill="#ffc83d"/><circle cx="77.7" cy="60.0" r="2" fill="#d9480f"/><circle cx="66.0" cy="71.7" r="7" fill="#e8508a"/><circle cx="66.0" cy="71.7" r="2" fill="#d9480f"/><circle cx="50.0" cy="76.0" r="7" fill="#ffc83d"/><circle cx="50.0" cy="76.0" r="2" fill="#d9480f"/><circle cx="34.0" cy="71.7" r="7" fill="#ff9f1c"/><circle cx="34.0" cy="71.7" r="2" fill="#d9480f"/><circle cx="22.3" cy="60.0" r="7" fill="#ffc83d"/><circle cx="22.3" cy="60.0" r="2" fill="#d9480f"/><circle cx="18.0" cy="44.0" r="7" fill="#e8508a"/><circle cx="18.0" cy="44.0" r="2" fill="#d9480f"/><circle cx="22.3" cy="28.0" r="7" fill="#ffc83d"/><circle cx="22.3" cy="28.0" r="2" fill="#d9480f"/><circle cx="34.0" cy="16.3" r="7" fill="#ff9f1c"/><circle cx="34.0" cy="16.3" r="2" fill="#d9480f"/><circle cx="50.0" cy="12.0" r="7" fill="#ffc83d"/><circle cx="50.0" cy="12.0" r="2" fill="#d9480f"/><circle cx="66.0" cy="16.3" r="7" fill="#e8508a"/><circle cx="66.0" cy="16.3" r="2" fill="#d9480f"/><circle cx="77.7" cy="28.0" r="7" fill="#ffc83d"/><circle cx="77.7" cy="28.0" r="2" fill="#d9480f"/><path d="M50 76 V94" stroke="#c9962b" stroke-width="2"/><circle cx="50" cy="94" r="4" fill="#c9962b"/></svg>
+  </div>
+</div>
+
+<div id="mp"><b>Wedding music</b> <span class="muted">(only you see this)</span>
+  <input type="file" id="mf" accept="audio/*"><br>
+  <button id="mu" type="button">Save music</button><button class="g" id="mr" type="button">Remove</button><button class="g" id="mc" type="button">Close</button>
+  <span id="ms">Choose an mp3 (under 6 MB is best), then Save. It will play for every guest.</span></div>
+
+<div class="gar top"></div>
+
+<section class="hero rv">
+  <div class="om">ॐ</div>
+  <div class="muted" style="margin-top:6px">|| Sri Ganeshaya Namah ||</div>
+  <p class="muted" style="margin:14px 0 0">You are invited to the wedding of</p>
+  <div class="names script shine">Veeramani<span class="amp">&amp;</span>Gopi Chand</div>
+  <p>With divine blessings and the love of our families, we invite you to join us and bless the sacred union of
+  <b>Bobbili Veeramani</b> &amp; <b>Pamu Gopi Chand</b>.</p>
+  <p class="muted"><i>Together with the blessings of their families, Veeramani &amp; Gopi Chand cordially invite you to celebrate their wedding</i></p>
+  <div class="when">Friday, 18th December 2026</div>
+  <div class="muted">Muhurtham 4:39 AM (night of 17th December)</div>
+  <p style="margin:8px 0 0"><b>Suresh Kalyana Mandapam</b></p>
+  <p class="agni">Before the sacred fire, with the seven steps of Saptapadi, two souls become one.</p>
+  <div class="scroll">Scroll ❤</div>
+</section>
+
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>The Couple</h2>
+  <p class="sub">About the Couple</p>
+  <div class="pair">
+    <div class="card"><div class="av">V</div><b>Bobbili Veeramani</b><span class="muted">The Bride</span></div>
+    <div class="card"><div class="av">G</div><b>Pamu Gopi Chand</b><span class="muted">The Groom</span></div>
+  </div>
+  <div class="tagline script shine">#VeeramaniWedsGopiChand</div>
+  <p class="muted">Kindly arrive 30 minutes early for the welcome rituals.<br>Traditional attire is warmly encouraged.</p>
+</section>
+
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>Sacred Traditions</h2>
+  <p class="sub">Blessings of Our Heritage</p>
+  <div class="trad">
+    <div class="card"><svg viewBox="0 0 100 100" width="86" height="86"><circle cx="50" cy="44" r="32" fill="none" stroke="#3f9a4d" stroke-width="3"/><circle cx="82.0" cy="44.0" r="7" fill="#ff9f1c"/><circle cx="82.0" cy="44.0" r="2" fill="#d9480f"/><circle cx="77.7" cy="60.0" r="7" fill="#ffc83d"/><circle cx="77.7" cy="60.0" r="2" fill="#d9480f"/><circle cx="66.0" cy="71.7" r="7" fill="#e8508a"/><circle cx="66.0" cy="71.7" r="2" fill="#d9480f"/><circle cx="50.0" cy="76.0" r="7" fill="#ffc83d"/><circle cx="50.0" cy="76.0" r="2" fill="#d9480f"/><circle cx="34.0" cy="71.7" r="7" fill="#ff9f1c"/><circle cx="34.0" cy="71.7" r="2" fill="#d9480f"/><circle cx="22.3" cy="60.0" r="7" fill="#ffc83d"/><circle cx="22.3" cy="60.0" r="2" fill="#d9480f"/><circle cx="18.0" cy="44.0" r="7" fill="#e8508a"/><circle cx="18.0" cy="44.0" r="2" fill="#d9480f"/><circle cx="22.3" cy="28.0" r="7" fill="#ffc83d"/><circle cx="22.3" cy="28.0" r="2" fill="#d9480f"/><circle cx="34.0" cy="16.3" r="7" fill="#ff9f1c"/><circle cx="34.0" cy="16.3" r="2" fill="#d9480f"/><circle cx="50.0" cy="12.0" r="7" fill="#ffc83d"/><circle cx="50.0" cy="12.0" r="2" fill="#d9480f"/><circle cx="66.0" cy="16.3" r="7" fill="#e8508a"/><circle cx="66.0" cy="16.3" r="2" fill="#d9480f"/><circle cx="77.7" cy="28.0" r="7" fill="#ffc83d"/><circle cx="77.7" cy="28.0" r="2" fill="#d9480f"/><path d="M50 76 V94" stroke="#c9962b" stroke-width="2"/><circle cx="50" cy="94" r="4" fill="#c9962b"/></svg><b>Varamala</b><span>Garlands of marigold exchanged with love</span></div>
+    <div class="card"><svg viewBox="0 0 100 120" width="86" height="102"><path d="M18 120 L24 70 Q50 58 76 70 L82 120Z" fill="#fff" stroke="#e5dcc8"/><polygon points="26,68 40,62 82,112 70,118" fill="#f08a24"/><path d="M36 62 L64 104" stroke="#e8c36a" stroke-width="2"/><circle cx="50" cy="36" r="17" fill="#e2a273"/><path d="M33 33 Q50 12 67 33 Q50 22 33 33Z" fill="#2b1b12"/><circle cx="50" cy="13" r="4" fill="#2b1b12"/><path d="M42 25h16M43 28h14" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="33" r="1.9" fill="#d91e36"/><circle cx="43" cy="38" r="1.4" fill="#2b1b12"/><circle cx="57" cy="38" r="1.4" fill="#2b1b12"/><path d="M44 46 Q50 51 56 46" stroke="#2b1b12" stroke-width="1.4" fill="none"/><ellipse cx="50" cy="80" rx="8" ry="12" fill="#e2a273" stroke="#b97d54"/><path d="M50 69V91" stroke="#b97d54"/></svg><b>Muhurtham</b><span>Vedic blessings of the pandit</span></div>
+    <div class="card"><svg viewBox="0 0 100 80" width="92" height="74"><ellipse cx="50" cy="60" rx="44" ry="16" fill="#e6b94d"/><ellipse cx="50" cy="56" rx="38" ry="12" fill="#fff3cf"/><g fill="#f2a33a"><circle cx="33" cy="44" r="13"/><circle cx="67" cy="44" r="13"/><circle cx="50" cy="30" r="13"/></g><g fill="#c9731a"><circle cx="29" cy="40" r="1.6"/><circle cx="37" cy="47" r="1.6"/><circle cx="63" cy="40" r="1.6"/><circle cx="71" cy="47" r="1.6"/><circle cx="46" cy="26" r="1.6"/><circle cx="54" cy="33" r="1.6"/></g></svg><b>Mithai</b><span>Sweets to sweeten the celebration</span></div>
+    <div class="card"><svg viewBox="0 0 100 80" width="92" height="74"><path d="M14 40 Q50 96 86 40Z" fill="#b8741a"/><ellipse cx="50" cy="40" rx="36" ry="8" fill="#8c5612"/><path d="M22 40 Q50 4 78 40Z" fill="#f9c20c"/><ellipse cx="50" cy="40" rx="30" ry="6" fill="#ffd93a"/><path d="M78 36 Q98 22 92 6 Q74 14 78 36Z" fill="#3f9a4d"/></svg><b>Haldi</b><span>Auspicious turmeric for a radiant beginning</span></div>
+  </div>
+</section>
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>Join us for the celebrations</h2>
+  <p class="sub">Wedding Events</p>
+  <div class="card">
+    <h3>Wedding</h3>
+    <div class="when">Friday, 18th December 2026</div>
+    <div class="muted">4:39 AM · night of Thursday, 17th December</div>
+    <p style="margin:12px 0 0"><b>Suresh Kalyana Mandapam</b></p>
+  </div>
+  <div class="card">
+    <h3>Reception</h3>
+    <p style="margin:6px 0 0"><b>Mahalakshmi Gopalaswamy Kalyanamadapam</b></p>
+  </div>
+</section>
+
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>Counting Down To Our Special Day</h2>
+  <div class="cd">
+    <div><b id="d">00</b><span>Days</span></div>
+    <div><b id="h">00</b><span>Hours</span></div>
+    <div><b id="m">00</b><span>Minutes</span></div>
+    <div><b id="s">00</b><span>Seconds</span></div>
+  </div>
+</section>
+
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>Reach Us</h2>
+  <p class="sub">When &amp; Where</p>
+  <div class="card">
+    <h3>Wedding</h3>
+    <b>Suresh Kalyana Mandapam</b><br>
+    <span class="muted">18th December 2026 · 4:39 AM</span><br>
+    <a class="btn" href="https://maps.app.goo.gl/karTui5bb6KEzwhr6?g_st=aw" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+  <div class="card">
+    <h3>Reception</h3>
+    <b>Mahalakshmi Gopalaswamy Kalyanamadapam</b><br>
+    <a class="btn" href="https://maps.app.goo.gl/mfzgg8UDCYxEVoxr5?g_st=aw" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+</section>
+
+<div class="div"><span class="diya"></span><i class="fl"></i></div>
+<section class="rv">
+  <h2>Spread the joy</h2>
+  <p class="sub">Share This Invitation</p>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Veeramani+%26+Gopi+Chand+Wedding&amp;dates=20261217T230900Z/20261218T020900Z&amp;location=Suresh+Kalyana+Mandapam" target="_blank" rel="noopener">Add to Calendar</a>
+  <button class="btn alt" id="cp" type="button">Copy Link</button>
+</section>
+
+<div class="gar" style="margin-top:10px"></div>
+<footer class="muted">
+  <div class="row" style="width:200px;margin:0 auto 10px">
+    <span class="diya" style="left:15%"></span><i class="fl" style="left:15%"></i>
+    <span class="diya" style="left:50%"></span><i class="fl" style="left:50%;animation-delay:.3s"></i>
+    <span class="diya" style="left:85%"></span><i class="fl" style="left:85%;animation-delay:.6s"></i>
+  </div>
+  <div class="script shine" style="font-size:40px">The Wedding of Veeramani &amp; Gopi Chand</div>
+  Made with love <span class="hr">❤</span>
+</footer>
+
+<script>
+var SRC0="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+var MUSIC_SRC="";
+var audio=null,ctx=null,timer=null;
+function reveal(){document.querySelectorAll('.rv').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*.88)e.classList.add('in')})}
+addEventListener('scroll',reveal);addEventListener('load',reveal);reveal();
+
+/* music: your song if set, otherwise a soft built-in melody; no on-screen controls */
+function startMusic(){
+  if(MUSIC_SRC){audio=new Audio(MUSIC_SRC);audio.loop=true;audio.volume=.6;audio.play().catch(function(){});return}
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){return}
+  var sc=[261.6,293.7,329.6,392,440,523.3,587.3,659.3],i=0,seq=[0,2,4,5,4,2,1,3,5,7,5,4,2,1,0,2];
+  function note(f,t,dur,vol){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.05)}
+  function step(){var t=ctx.currentTime+.05,n=sc[seq[i%seq.length]];note(n,t,1.8,.12);note(n/2,t,2.4,.05);if(i%4==0)note(sc[0]*.5,t,3,.06);i++}
+  step();timer=setInterval(step,700);
+}
+
+/* auto scroll: starts after opening, stops as soon as the guest touches or scrolls */
+var auto=false,pos=0,last=0;
+function autoStep(ts){
+  if(!auto)return;
+  if(!last)last=ts;
+  pos+=(ts-last)*0.075;last=ts;           /* ~75 px per second */
+  var max=document.documentElement.scrollHeight-innerHeight;
+  if(pos>=max){auto=false;return}
+  scrollTo(0,pos);requestAnimationFrame(autoStep);
+}
+var idle=null;
+function stopAuto(){auto=false;clearTimeout(idle);idle=setTimeout(function(){var mx=document.documentElement.scrollHeight-innerHeight;if(!auto&&scrollY<mx-4&&!document.getElementById('mp').classList.contains('show')){pos=scrollY;last=0;auto=true;requestAnimationFrame(autoStep)}},7000)}
+['touchstart','wheel','mousedown','keydown'].forEach(function(ev){addEventListener(ev,stopAuto,{passive:true})});
+var opened=false;
+function openInv(){
+  if(opened)return;opened=true;
+  var e=document.getElementById('envelope');e.classList.add('pop');startMusic();
+  setTimeout(function(){e.classList.add('open');reveal();
+    setTimeout(function(){pos=scrollY;last=0;auto=true;requestAnimationFrame(autoStep)},3000);
+  },2600);
+}
+
+
+/* hidden music setup: open the link ending in #music (editors only) */
+var ART=null;
+function setStatus(t){document.getElementById('ms').textContent=t}
+function showPanel(){if(location.hash==='#music'&&ART)document.getElementById('mp').classList.add('show')}
+if(window.claude&&claude.use){claude.use('artifact').then(function(a){ART=a;showPanel()}).catch(function(){})}
+addEventListener('hashchange',showPanel);
+function pub(src){
+  var h=SRC0.replace(/var MUSIC_SRC="[^"]*";/,function(){return 'var MUSIC_SRC="'+src+'";'});
+  setStatus('Publishing…');
+  return ART.publish(h).catch(function(e){setStatus('Could not publish: '+(e&&e.message||e.code||'not allowed'))});
+}
+mc.onclick=function(){document.getElementById('mp').classList.remove('show')};
+mr.onclick=function(){pub('')};
+mu.onclick=function(){
+  var f=mf.files[0];if(!f){setStatus('Please choose an audio file first.');return}
+  if(f.size>8*1024*1024){setStatus('File is too big. Please use one under 8 MB.');return}
+  var r=new FileReader();r.onload=function(){pub(r.result)};r.onerror=function(){setStatus('Could not read the file.')};r.readAsDataURL(f);
+};
+
+var target=new Date('2026-12-18T04:39:00+05:30').getTime();
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){var t=Math.max(0,target-Date.now());
+ d.textContent=pad(Math.floor(t/864e5));h.textContent=pad(Math.floor(t%864e5/36e5));
+ m.textContent=pad(Math.floor(t%36e5/6e4));s.textContent=pad(Math.floor(t%6e4/1e3))}
+tick();setInterval(tick,1000);
+var url=location.href;
+wa.href='https://wa.me/?text='+encodeURIComponent('You are invited to the wedding of Veeramani & Gopi Chand — 18th December 2026. '+url);
+cp.onclick=function(){try{navigator.clipboard.writeText(url);this.textContent='Copied ✓'}catch(e){this.textContent='Copy failed'}};
+</script>
+</body>
+</html>
