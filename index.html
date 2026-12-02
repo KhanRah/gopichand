@@ -33,7 +33,7 @@ document.documentElement.className+=r?' reduce':' motion';})();</script>
   --line:rgba(196,154,69,.38);
 }
 *{box-sizing:border-box}
-html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
 body{
   margin:0;color:var(--ink);background:#f3ead6;
   font-family:var(--serif);font-weight:500;line-height:1.62;
@@ -81,6 +81,10 @@ main,footer{position:relative;z-index:2}
   background:radial-gradient(60% 50% at 50% 0%, rgba(240,210,140,.14), transparent 70%)}
 .band::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
   background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);opacity:.8}
+/* sectioned snap-scroll: each top-level section snaps into view and fills the screen */
+main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 .eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.34em;
   font-size:clamp(11px,2.6vw,13px);font-weight:600;color:var(--gold-deep);margin:0 0 10px;display:block}
 .band .eyebrow{color:var(--gold-soft)}
@@ -553,35 +557,6 @@ main,footer{position:relative;z-index:2}
   <p class="note" data-anim>Kindly arrive 30 minutes early for the welcome rituals. Traditional attire is warmly encouraged.</p>
 </section>
 
-<!-- ================= TRADITIONS ================= -->
-<section class="band">
-  <div class="section" aria-labelledby="trad-h">
-    <svg class="wm" style="top:-4%;left:50%;transform:translateX(-50%);width:min(360px,80vw)" viewBox="0 0 200 200" aria-hidden="true"><use href="#orn-mandala"/></svg>
-    <span class="eyebrow" data-anim>Blessings Of Our Heritage</span>
-    <h2 class="title" id="trad-h">Sacred Traditions</h2>
-    <svg class="flourish" viewBox="0 0 260 42" aria-hidden="true"><use href="#orn-flourish"/></svg>
-    <div class="timeline">
-      <div class="timeline-line"></div>
-      <div class="trad left" data-anim-item>
-        <div class="txt"><div class="tname">Varamala</div><div class="tdesc">Garlands of marigold exchanged with love — the first vow of acceptance.</div></div>
-        <div class="medal"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#marigold"/></svg></div>
-      </div>
-      <div class="trad right" data-anim-item>
-        <div class="medal"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#orn-kalash"/></svg></div>
-        <div class="txt"><div class="tname">Muhurtham</div><div class="tdesc">The auspicious hour, blessed by the Vedic chants of the pandit.</div></div>
-      </div>
-      <div class="trad left" data-anim-item>
-        <div class="txt"><div class="tname">Mithai</div><div class="tdesc">Sweets shared so that every new beginning is a sweet one.</div></div>
-        <div class="medal"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#orn-sweets"/></svg></div>
-      </div>
-      <div class="trad right" data-anim-item>
-        <div class="medal"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#orn-haldi"/></svg></div>
-        <div class="txt"><div class="tname">Haldi</div><div class="tdesc">Auspicious turmeric for a radiant and blessed start to married life.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= EVENTS ================= -->
 <section class="section" aria-labelledby="events-h">
   <span class="eyebrow" data-anim>Join Us For The Celebrations</span>
@@ -863,12 +838,6 @@ var CONFIG = {
           gsap.from(items,{opacity:0,y:46,scale:.96,duration:.9,stagger:.13,ease:'power3.out',
             scrollTrigger:{trigger:group,start:'top 82%',once:true}});
         });
-        /* traditions timeline items + line draw */
-        gsap.utils.toArray('.trad').forEach(function(tr){
-          gsap.from(tr,{opacity:0,y:40,duration:.9,ease:'power3.out',scrollTrigger:{trigger:tr,start:'top 85%',once:true}});
-        });
-        gsap.from('.timeline-line',{scaleY:0,transformOrigin:'top',ease:'none',
-          scrollTrigger:{trigger:'.timeline',start:'top 70%',end:'bottom 70%',scrub:true}});
 
         /* parallax — desktop only for performance */
         if(desktop){
@@ -885,6 +854,19 @@ var CONFIG = {
       /* keep trigger positions correct after fonts/images reflow the page */
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
       setTimeout(function(){ try{ ScrollTrigger.refresh(); }catch(e){} }, 1400);
+
+      /* safety net: with snap-scroll a fast swipe can skip a section. If a reveal element
+         is a quarter visible but still hidden (ScrollTrigger missed it), fade it in.
+         Fires later than the GSAP triggers, so it never reveals prematurely. */
+      if('IntersectionObserver' in window){
+        var safetyIO=new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target;
+            if(parseFloat(getComputedStyle(el).opacity)<0.05){ gsap.to(el,{opacity:1,y:0,scaleX:1,duration:.5,ease:'power2.out',overwrite:true}); }
+            safetyIO.unobserve(el);
+          });
+        },{threshold:0.25});
+        document.querySelectorAll('[data-anim],[data-anim-item]').forEach(function(el){ safetyIO.observe(el); });
+      }
     };
 
     /* kick off ambient intro now */

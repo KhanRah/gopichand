@@ -25,7 +25,7 @@ All wedding data lives in the **`CONFIG` object** at the top of the `<script>` i
 ## Page flow
 
 1. **Envelope gate** (`#gate`, fixed, z-100, `role="button"`) covers the page; body is `locked` (no scroll). Tap / Enter / Space triggers `openGate()` → the opening timeline → `afterOpen()` which unlocks scroll, shows the music button, and starts the hero + scroll choreography. See **Motion architecture**.
-2. **No auto-scroll.** The original forced auto-scroll was intentionally removed — guests scroll at their own pace.
+2. **Snap scrolling (no forced auto-scroll).** `html` has `scroll-snap-type: y proximity`; each top-level section (`main > section, footer.closing`) is `scroll-snap-align:start` with `min-height:100svh`, so sections snap into view as the guest scrolls — guest-controlled, nothing moves on its own. Disabled under `prefers-reduced-motion`. A `safetyIO` IntersectionObserver reveals any `[data-anim]` element that a fast snap-swipe left hidden.
 3. **Countdown** (`#countWrap`) ticks every second from `CONFIG.muhurtham.iso`; the `+05:30` offset makes it correct in every timezone. At/after the moment it swaps to a graceful completed message.
 4. **Share**: WhatsApp, Add-to-Calendar, and Copy-Link are built at runtime from `CONFIG` + `location.href`.
 
@@ -83,7 +83,7 @@ CSS custom properties in `:root`: `--burgundy #571B2B`, `--wine #35101D`, `--gol
 
 ## Design quality standards
 
-- No generic template aesthetics · no excessive gradients or glowing effects · no repetitive card-based layouts (traditions use a timeline; events/venues get distinct treatments) · mobile-first visual quality · intentional spacing and typography.
+- No generic template aesthetics · no excessive gradients or glowing effects · mobile-first visual quality · intentional spacing and typography. (Sections: Hero → Couple cards → Wedding Events cards → Countdown → Share → Closing. The old Sacred Traditions section was removed at the client's request; its `.trad`/`.timeline` CSS and the `orn-kalash/lotus/sweets/haldi` symbols are now unused but kept.)
 
 ## Technical constraints
 
