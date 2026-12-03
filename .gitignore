@@ -5,3 +5,7 @@ review-screenshots/
 # local image preview (never ship watermarked assets)
 index.demo.html
 assets/img/DEMO-*
+
+# user-provided reference images (licensing)
+assets/img/il_*
+assets/img/Elegant-Gold-Round-Decorative-Outline-PNG.png

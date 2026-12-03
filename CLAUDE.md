@@ -67,7 +67,7 @@ The replacement (`Music` module + `#music` toggle button):
 
 ## Decorative system
 
-Ornaments are **inline SVG** (not raster/CSS-gradient filler), defined once as `<symbol>`s in a hidden sprite and referenced via `<use href="#id">`: `orn-mandala`, `orn-arch` (ogee arch), `orn-flourish` (divider), `orn-kalash`, `orn-lotus`, `orn-sweets`, `orn-haldi`, `orn-garland` (marigold swag), `orn-strand` (hanging garland), `scene-palace` (mandap/palace silhouette), plus `ic-*` UI icons. The V&G wax seal and the draw-on gate corners are inlined directly (not `<use>`) — see Motion gotchas. This keeps the site standalone, crisp at any size, lightweight, and licensing-clean (a deliberate choice over raster/AI backdrops). Two gradients (`gGold`, `gSeal`) are shared defs.
+Ornaments are **inline SVG** (not raster/CSS-gradient filler), defined once as `<symbol>`s in a hidden sprite and referenced via `<use href="#id">`: `orn-mandala`, `orn-arch` (ogee arch), `orn-flourish` (divider), **`orn-vine`** (delicate gold wild-rose line-art — used for the gate/hero/closing garlands, recolored per section via `currentColor`), `scene-palace` (mandap/palace silhouette), plus `ic-*` UI icons. The chunky `orn-garland`/`marigold`/`orn-strand`/`orn-kalash`/`orn-lotus`/`orn-sweets`/`orn-haldi` symbols are now unused (kept, not referenced). `assets/img/` may hold user reference images (e.g. licensed clipart) — those are gitignored; decorative art is built as original SVG instead. The V&G wax seal and the draw-on gate corners are inlined directly (not `<use>`) — see Motion gotchas. This keeps the site standalone, crisp at any size, lightweight, and licensing-clean (a deliberate choice over raster/AI backdrops). Two gradients (`gGold`, `gSeal`) are shared defs.
 
 ## Design system
 
