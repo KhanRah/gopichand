@@ -171,12 +171,11 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
   box-shadow:0 10px 26px -10px rgba(53,16,29,.5);transition:transform .3s,background .3s}
 #music.show{display:flex}
 #music:hover{transform:scale(1.08)}
-#music .eq{display:flex;align-items:flex-end;gap:2.5px;height:17px}
-#music .eq i{width:3px;height:6px;background:currentColor;border-radius:2px;transform-origin:bottom}
+#music svg{width:22px;height:22px;display:block}
+#music .ic-on{display:none}
+#music.on .ic-on{display:block}
+#music.on .ic-off{display:none}
 #music.on{background:linear-gradient(135deg,var(--burgundy),var(--wine));color:var(--champagne);border-color:transparent}
-#music.on .eq i{animation:eq 1s ease-in-out infinite}
-#music.on .eq i:nth-child(2){animation-delay:.2s}#music.on .eq i:nth-child(3){animation-delay:.4s}#music.on .eq i:nth-child(4){animation-delay:.1s}
-@keyframes eq{0%,100%{height:5px}50%{height:16px}}
 
 /* ============================================================
    HERO (layered scene)
@@ -199,11 +198,14 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
 .keyline{margin:clamp(24px,4.6vw,36px) auto 0;display:inline-flex;flex-direction:column;gap:6px;
   padding:clamp(18px,4vw,26px) clamp(24px,6vw,44px);border:1px solid var(--line);border-radius:16px;
   background:rgba(255,252,244,.72);box-shadow:0 20px 50px -30px rgba(87,27,43,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.keyline .when{font-family:var(--display);font-weight:600;color:var(--burgundy);font-size:clamp(20px,4.6vw,27px)}
-.keyline .muh-label{margin-top:10px;font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:600;color:var(--gold-deep)}
-.keyline .muh-time{margin-top:4px;font-family:var(--display);font-weight:700;
+.keyline .when{font-family:var(--display);font-weight:600;color:var(--burgundy);font-size:clamp(21px,4.8vw,28px)}
+.keyline .muh-label{font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:600;color:var(--gold-deep)}
+.keyline .muh-time{margin-top:2px;font-family:var(--display);font-weight:700;
   font-size:clamp(32px,8vw,46px);line-height:1;color:var(--gold-deep);letter-spacing:.01em}
-.keyline .muh-note{margin-top:8px;color:var(--ink-soft);font-weight:500;font-style:italic;font-size:.92em}
+.keyline .muh-note{color:var(--ink-soft);font-weight:500;font-style:italic;font-size:.9em}
+.keyline-div{width:min(180px,62%);height:auto;color:var(--gold);margin:12px auto 10px;opacity:.75}
+.keyline .arrive{color:var(--ink-soft);font-size:.95em;line-height:1.5}
+.keyline .arrive b{display:block;margin-top:2px;font-family:var(--display);font-weight:600;font-style:normal;color:var(--burgundy);font-size:1.08em}
 .scrollcue{margin:clamp(26px,5vw,42px) auto 0;color:var(--gold-deep);font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:600;display:block}
 .scrollcue svg{display:block;margin:8px auto 0;width:20px;color:var(--gold)}
 .motion .scrollcue svg{animation:bob 1.9s ease-in-out infinite}
@@ -503,6 +505,8 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
   <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5"/></symbol>
   <symbol id="ic-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 9 6 6 6-6"/></symbol>
   <symbol id="ic-ring" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="30" r="10"/><circle cx="30" cy="30" r="10"/><path d="M14 20 18 12 22 20M26 20 30 12 34 20"/></g></symbol>
+  <symbol id="ic-speaker-on" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9.5h3L11 6v12l-5-3.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M14.5 8.8a4 4 0 0 1 0 6.4M17 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="ic-speaker-off" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9.5h3L11 6v12l-5-3.5H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15 9.5l5 5M20 9.5l-5 5"/></symbol>
 </defs></svg>
 
 <!-- ================= ENVELOPE GATE ================= -->
@@ -536,7 +540,8 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
 
 <!-- ================= MUSIC TOGGLE ================= -->
 <button id="music" type="button" aria-pressed="false" aria-label="Play wedding music" title="Wedding music">
-  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-on"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-speaker-off"/></svg>
 </button>
 
 <main>
@@ -558,10 +563,12 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
     </h1>
     <p class="vows">Before the sacred fire, with the seven steps of the Saptapadi, two souls become one. We would be honoured by your presence and blessings.</p>
     <div class="keyline">
-      <span class="when" data-field="muhurtham.heroDate">Thursday, 17th December 2026</span>
-      <span class="muh-label">Muhurtham</span>
+      <span class="muh-label">The Muhurtham</span>
+      <span class="when" data-field="muhurtham.dateLabel">Friday, 18th December 2026</span>
       <span class="muh-time" data-field="muhurtham.timeLabel">4:39 AM</span>
-      <span class="muh-note" data-field="muhurtham.heroNote">In the early hours of Friday, 18th December 2026</span>
+      <span class="muh-note" data-field="muhurtham.heroNote">in the early hours of the morning</span>
+      <svg class="keyline-div" viewBox="0 0 260 42" aria-hidden="true"><use href="#orn-flourish"/></svg>
+      <span class="arrive">Kindly be present from the evening of <b data-field="muhurtham.arriveDate">Thursday, 17th December 2026</b></span>
     </div>
     <span class="scrollcue">Discover<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chev"/></svg></span>
   </div>
@@ -626,7 +633,8 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
       <svg class="arch" viewBox="0 0 200 250" aria-hidden="true"><use href="#orn-arch"/></svg>
       <h3>Reception</h3>
       <div class="vn" data-field="events.reception.venue">Mahalakshmi Gopalaswamy Kalyanamadapam</div>
-      <p class="vmeta">Celebrations to follow the wedding ceremony.</p>
+      <p class="vmeta"><b data-field="events.reception.dateLabel">Sunday, 20th December 2026</b></p>
+      <p class="vmeta"><span data-field="events.reception.timeLabel">12:00 PM</span> · <span data-field="events.reception.note">Lunch reception</span></p>
       <a class="btn btn--gold" data-href="events.reception.maps" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
     </div>
   </div>
@@ -694,7 +702,7 @@ var CONFIG = {
     iso:"2026-12-18T04:39:00+05:30",
     dateLabel:"Friday, 18th December 2026", timeLabel:"4:39 AM",
     shortDate:"18 · 12 · 2026", note:"Night of Thursday, 17th December 2026",
-    heroDate:"Thursday, 17th December 2026", heroNote:"In the early hours of Friday, 18th December 2026"
+    heroNote:"in the early hours of the morning", arriveDate:"Thursday, 17th December 2026"
   },
   events:{
     /* Dinner the evening before the 4:39 AM muhurtham. Venue/maps default to the wedding
@@ -702,12 +710,13 @@ var CONFIG = {
     dinner:{ venue:"Suresh Kalyana Mandapam", dateLabel:"Thursday, 17th December 2026",
              note:"Dinner the evening before the muhurtham", maps:"https://maps.app.goo.gl/karTui5bb6KEzwhr6?g_st=aw" },
     wedding:{ venue:"Suresh Kalyana Mandapam", maps:"https://maps.app.goo.gl/karTui5bb6KEzwhr6?g_st=aw" },
-    reception:{ venue:"Mahalakshmi Gopalaswamy Kalyanamadapam", maps:"https://maps.app.goo.gl/mfzgg8UDCYxEVoxr5?g_st=aw" }
+    reception:{ venue:"Mahalakshmi Gopalaswamy Kalyanamadapam", dateLabel:"Sunday, 20th December 2026",
+                timeLabel:"12:00 PM", note:"Lunch reception", maps:"https://maps.app.goo.gl/mfzgg8UDCYxEVoxr5?g_st=aw" }
   },
   calendar:{ durationMinutes:180, title:"Veeramani & Gopi Chand — Wedding", location:"Suresh Kalyana Mandapam",
              details:"With divine blessings, join us to celebrate the wedding of Veeramani & Gopi Chand." },
   /* Netlify: drop assets/music.mp3 and set src. Empty => gentle built-in melody. Always user-initiated (no autoplay). */
-  music:{ src:"assets/slowed--reverb--flute-version.mp3", volume:0.5 }
+  music:{ src:"assets/slowed--reverb--flute-version.mp3", volume:0.28 }
 };
 
 (function(){
@@ -871,57 +880,55 @@ var CONFIG = {
     function splitTitle(t){ var words=t.textContent.trim().split(/\s+/); t.textContent=''; words.forEach(function(wd,i){ var m=document.createElement('span'); m.className='wmask'; var s=document.createElement('span'); s.className='w'; s.textContent=wd; m.appendChild(s); t.appendChild(m); if(i<words.length-1) t.appendChild(document.createTextNode(' ')); }); return t.querySelectorAll('.w'); }
 
     window.__setup = function(){
-      var mm=gsap.matchMedia();
-      mm.add({ motionOk:'(prefers-reduced-motion: no-preference)', desktop:'(min-width:900px)' }, function(ctx){
-        var desktop=ctx.conditions.desktop;
+      var desktop = window.matchMedia && matchMedia('(min-width:900px)').matches;
 
-        /* section titles — staggered word mask reveal */
-        gsap.utils.toArray('.title').forEach(function(t){
-          var words=splitTitle(t);
-          gsap.from(words,{yPercent:120,opacity:0,duration:.9,stagger:.06,ease:'power4.out',
-            scrollTrigger:{trigger:t,start:'top 86%',once:true}});
-        });
-        /* eyebrows / flourishes / single blocks */
-        gsap.utils.toArray('[data-anim]').forEach(function(el){
-          gsap.from(el,{opacity:0,y:34,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top bottom-=40',once:true}});
-        });
-        gsap.utils.toArray('.flourish').forEach(function(el){
-          gsap.from(el,{scaleX:0,opacity:0,duration:1.0,ease:'power3.inOut',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
-        });
-        /* staggered groups */
-        gsap.utils.toArray('[data-anim-group]').forEach(function(group){
-          var items=group.querySelectorAll('[data-anim-item]');
-          gsap.from(items,{opacity:0,y:46,scale:.96,duration:.9,stagger:.13,ease:'power3.out',
-            scrollTrigger:{trigger:group,start:'top 82%',once:true}});
-        });
-
-        /* parallax — desktop only for performance */
-        if(desktop){
-          gsap.utils.toArray('[data-depth]').forEach(function(el){
-            var d=parseFloat(el.getAttribute('data-depth'))||0.2;
-            var container=el.closest('section,footer,.atmosphere')||document.body;
-            gsap.fromTo(el,{yPercent:-d*18},{yPercent:d*18,ease:'none',
-              scrollTrigger:{trigger:container,start:'top bottom',end:'bottom top',scrub:true}});
-          });
+      /* Reveals are driven by a scroll-sweep (NOT ScrollTrigger/IntersectionObserver onEnter):
+         with scroll-snap a snap can jump past a trigger in one frame so its enter callback never
+         fires, leaving the element stuck at the animation's start state. The sweep reveals anything
+         that has entered OR been scrolled past, so nothing can ever stay hidden. */
+      var reveals=[], ticking=false;
+      function onReveal(el, fn){ reveals.push({el:el, fn:fn, done:false}); }
+      function sweep(){
+        ticking=false; var vh=window.innerHeight||800, all=true;
+        for(var i=0;i<reveals.length;i++){ var r=reveals[i]; if(r.done) continue;
+          var rect=r.el.getBoundingClientRect();
+          if((rect.width||rect.height) && rect.top < vh*0.9){ r.done=true; r.fn(); } else { all=false; }
         }
-        ScrollTrigger.refresh();
+        if(all && reveals.length){ removeEventListener('scroll',queue); removeEventListener('resize',queue); }
+      }
+      function queue(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+      addEventListener('scroll', queue, {passive:true});
+      addEventListener('resize', queue, {passive:true});
+
+      gsap.utils.toArray('.title').forEach(function(t){
+        var words=splitTitle(t); gsap.set(words,{yPercent:120,opacity:0});
+        onReveal(t, function(){ gsap.to(words,{yPercent:0,opacity:1,duration:.9,stagger:.06,ease:'power4.out'}); });
+      });
+      gsap.utils.toArray('[data-anim]').forEach(function(el){
+        gsap.set(el,{opacity:0,y:34});
+        onReveal(el, function(){ gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out'}); });
+      });
+      gsap.utils.toArray('.flourish').forEach(function(el){
+        gsap.set(el,{scaleX:0,opacity:0,transformOrigin:'center'});
+        onReveal(el, function(){ gsap.to(el,{scaleX:1,opacity:1,duration:1.0,ease:'power3.inOut'}); });
+      });
+      gsap.utils.toArray('[data-anim-group]').forEach(function(group){
+        var items=group.querySelectorAll('[data-anim-item]'); gsap.set(items,{opacity:0,y:46,scale:.96});
+        onReveal(group, function(){ gsap.to(items,{opacity:1,y:0,scale:1,duration:.9,stagger:.13,ease:'power3.out'}); });
       });
 
-      /* keep trigger positions correct after fonts/images reflow the page */
-      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
-      setTimeout(function(){ try{ ScrollTrigger.refresh(); }catch(e){} }, 1400);
+      sweep();                 /* reveal whatever is already in view */
+      setTimeout(sweep, 250);  /* again once layout/fonts settle */
 
-      /* safety net: with snap-scroll a fast swipe can skip a section. If a reveal element
-         is a quarter visible but still hidden (ScrollTrigger missed it), fade it in.
-         Fires later than the GSAP triggers, so it never reveals prematurely. */
-      if('IntersectionObserver' in window){
-        var safetyIO=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target;
-            if(parseFloat(getComputedStyle(el).opacity)<0.05){ gsap.to(el,{opacity:1,y:0,scaleX:1,duration:.5,ease:'power2.out',overwrite:true}); }
-            safetyIO.unobserve(el);
-          });
-        },{threshold:0.25});
-        document.querySelectorAll('[data-anim],[data-anim-item]').forEach(function(el){ safetyIO.observe(el); });
+      /* parallax — desktop only (scrub tolerates snap jumps) */
+      if(desktop){
+        gsap.utils.toArray('[data-depth]').forEach(function(el){
+          var d=parseFloat(el.getAttribute('data-depth'))||0.2;
+          var container=el.closest('section,footer,.atmosphere')||document.body;
+          gsap.fromTo(el,{yPercent:-d*18},{yPercent:d*18,ease:'none',scrollTrigger:{trigger:container,start:'top bottom',end:'bottom top',scrub:true}});
+        });
+        if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+        setTimeout(function(){ try{ ScrollTrigger.refresh(); }catch(e){} }, 1400);
       }
     };
 
