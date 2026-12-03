@@ -200,10 +200,11 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
   padding:clamp(18px,4vw,26px) clamp(24px,6vw,44px);border:1px solid var(--line);border-radius:16px;
   background:rgba(255,252,244,.72);box-shadow:0 20px 50px -30px rgba(87,27,43,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .keyline .when{font-family:var(--display);font-weight:600;color:var(--burgundy);font-size:clamp(20px,4.6vw,27px)}
-.keyline .muh{color:var(--marigold);font-weight:600;letter-spacing:.03em}
-.keyline .muh small{display:block;color:var(--ink-soft);font-weight:500;font-style:italic;letter-spacing:0}
-.keyline .venue{margin-top:8px;color:var(--ink)}
-.keyline .venue b{font-family:var(--display);color:var(--burgundy);display:block;font-size:1.08em}
+.keyline .muh-label{margin-top:10px;font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:600;color:var(--gold-deep)}
+.keyline .muh-time{align-self:center;display:inline-block;margin-top:4px;font-family:var(--display);font-weight:700;
+  font-size:clamp(28px,7vw,40px);line-height:1;color:var(--burgundy);padding:.12em .55em;border-radius:12px;
+  background:linear-gradient(180deg,rgba(196,154,69,.24),rgba(196,154,69,.1));box-shadow:inset 0 0 0 1px rgba(196,154,69,.45)}
+.keyline .muh-note{margin-top:8px;color:var(--ink-soft);font-weight:500;font-style:italic;font-size:.92em}
 .scrollcue{margin:clamp(26px,5vw,42px) auto 0;color:var(--gold-deep);font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;font-weight:600;display:block}
 .scrollcue svg{display:block;margin:8px auto 0;width:20px;color:var(--gold)}
 .motion .scrollcue svg{animation:bob 1.9s ease-in-out infinite}
@@ -559,9 +560,9 @@ main > section, footer.closing{scroll-snap-align:start;scroll-snap-stop:normal;m
     <p class="vows">Before the sacred fire, with the seven steps of the Saptapadi, two souls become one. We would be honoured by your presence and blessings.</p>
     <div class="keyline">
       <span class="when" data-field="muhurtham.dateLabel">Friday, 18th December 2026</span>
-      <span class="muh">Muhurtham · <span data-field="muhurtham.timeLabel">4:39 AM</span>
-        <small data-field="muhurtham.note">Night of Thursday, 17th December 2026</small></span>
-      <span class="venue">At<b data-field="events.wedding.venue">Suresh Kalyana Mandapam</b></span>
+      <span class="muh-label">Muhurtham</span>
+      <span class="muh-time" data-field="muhurtham.timeLabel">4:39 AM</span>
+      <span class="muh-note" data-field="muhurtham.note">Night of Thursday, 17th December 2026</span>
     </div>
     <span class="scrollcue">Discover<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chev"/></svg></span>
   </div>
